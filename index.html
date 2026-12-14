@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de procesamiento estadístico de la distribución Chi-cuadrado">
+    <title>Chi-cuadrado | Estadística</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">χ²</div>
+        <div>
+            <h1>Estadística</h1>
+            <span>Procesamiento de datos</span>
+        </div>
+    </div>
+    <div class="top-info">
+        <span class="status-dot"></span>
+        
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <span class="eyebrow">ESTADÍSTICA INFERENCIAL</span>
+            <h2>Distribución Chi-cuadrado</h2>
+            <p>
+                Analiza datos, evalúa hipótesis y estudia el comportamiento
+                de la distribución mediante cálculos estadísticos.
+            </p>
+        </div>
+        <div class="hero-symbol">χ²</div>
+    </section>
+
+    <section class="section-heading">
+        <div>
+            <span class="eyebrow">01 / CONFIGURACIÓN</span>
+            <h2>Tipo de análisis</h2>
+            <p>Selecciona el procedimiento estadístico que deseas realizar.</p>
+        </div>
+    </section>
+
+    <section class="analysis-selector">
+        <button class="analysis-option active" data-type="varianza">
+            <span class="option-number">01</span>
+            <span class="option-icon">σ²</span>
+            <span class="option-title">Prueba de varianza</span>
+            <span class="option-description">Una muestra de datos numéricos</span>
+        </button>
+
+        <button class="analysis-option" data-type="independencia">
+            <span class="option-number">02</span>
+            <span class="option-icon">▦</span>
+            <span class="option-title">Independencia</span>
+            <span class="option-description">Relación entre variables categóricas</span>
+        </button>
+
+        <button class="analysis-option" data-type="bondad">
+            <span class="option-number">03</span>
+            <span class="option-icon">ƒ</span>
+            <span class="option-title">Bondad de ajuste</span>
+            <span class="option-description">Comparación de frecuencias observadas y esperadas</span>
+        </button>
+    </section>
+
+    <section class="workspace">
+
+        <div class="panel input-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">02 / ENTRADA</span>
+                    <h2 id="inputTitle">Datos de la muestra</h2>
+                </div>
+                <span class="step-tag">Entrada de datos</span>
+            </div>
+
+            <div class="field-group">
+                <label for="alpha">Nivel de significancia (α)</label>
+                <select id="alpha">
+                    <option value="0.01">0.01 (1%)</option>
+                    <option value="0.05" selected>0.05 (5%)</option>
+                    <option value="0.10">0.10 (10%)</option>
+                </select>
+                <small>Probabilidad máxima de error tipo I aceptada.</small>
+            </div>
+
+            <div id="varianceFields">
+
+                <div class="field-group">
+                    <label for="varianceData">Vector de observaciones</label>
+                    <textarea id="varianceData" rows="4">8, 9, 10, 11, 12</textarea>
+                    <small>Introduce números separados por comas, espacios o saltos de línea.</small>
+                </div>
+
+                <div class="field-group">
+                    <label for="hypVariance">Varianza poblacional propuesta (σ₀²)</label>
+                    <input type="number" id="hypVariance" value="4" min="0.000001" step="any">
+                </div>
+
+                <div class="field-group">
+                    <label>Tipo de hipótesis alternativa</label>
+                    <select id="varianceAlternative">
+                        <option value="two">Bilateral: σ² ≠ σ₀²</option>
+                        <option value="greater">Derecha: σ² &gt; σ₀²</option>
+                        <option value="less">Izquierda: σ² &lt; σ₀²</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="independenceFields" class="hidden">
+
+                <div class="field-group">
+                    <label for="rowNames">Nombres de las filas</label>
+                    <input type="text" id="rowNames" value="Individual, Grupal">
+                    <small>Separados por comas y en el mismo orden de la tabla.</small>
+                </div>
+
+                <div class="field-group">
+                    <label for="columnNames">Nombres de las columnas</label>
+                    <input type="text" id="columnNames" value="Aprobó, Reprobó">
+                </div>
+
+                <div class="field-group">
+                    <label for="independenceData">Tabla de frecuencias observadas</label>
+                    <textarea id="independenceData" rows="6">40, 10
+15, 35</textarea>
+                    <small>
+                        Cada línea representa una fila. Separa las columnas
+                        con comas, espacios o punto y coma.
+                    </small>
+                </div>
+
+                <div class="info-note">
+                    <strong>Importante:</strong>
+                    Puedes introducir 2, 3, 4 o más filas y columnas.
+                    Todas las frecuencias deben ser números enteros no negativos.
+                </div>
+
+            </div>
+
+            <div id="goodnessFields" class="hidden">
+
+                <div class="field-group">
+                    <label for="goodnessNames">Nombres de las categorías</label>
+                    <input type="text" id="goodnessNames" value="A, B, C, D">
+                </div>
+
+                <div class="field-group">
+                    <label for="observedGoodness">Frecuencias observadas</label>
+                    <textarea id="observedGoodness" rows="3">35, 25, 20, 20</textarea>
+                    <small>Introduce las frecuencias obtenidas en la muestra.</small>
+                </div>
+
+                <div class="field-group">
+                    <label for="expectedGoodness">Frecuencias esperadas</label>
+                    <textarea id="expectedGoodness" rows="3">25, 25, 25, 25</textarea>
+                    <small>
+                        Introduce las frecuencias esperadas según la hipótesis
+                        teórica. Deben sumar lo mismo que las observadas.
+                    </small>
+                </div>
+
+                <div class="field-group">
+                    <label for="estimatedParameters">Parámetros estimados con la muestra</label>
+                    <input type="number" id="estimatedParameters" value="0" min="0" step="1">
+                    <small>Se descuentan de los grados de libertad cuando corresponda.</small>
+                </div>
+
+                <div class="info-note">
+                    Esta prueba compara una distribución observada con
+                    una distribución teórica esperada.
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button id="calculateBtn" class="primary-button">
+                    Calcular análisis <span>→</span>
+                </button>
+                <button id="resetBtn" class="secondary-button">Restablecer</button>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+        </div>
+
+        <div class="panel objective-panel">
+            <span class="eyebrow">PROPÓSITO ESTADÍSTICO</span>
+            <h2 id="objectiveTitle">¿Qué buscamos comprobar?</h2>
+            <p id="objectiveDescription">
+                Determinar si la varianza poblacional es diferente
+                del valor propuesto mediante una muestra.
+            </p>
+
+            <div class="hypothesis-box">
+                <span>HIPÓTESIS NULA (H₀)</span>
+                <p id="hypothesisNull">σ² = σ₀²</p>
+            </div>
+
+            <div class="hypothesis-box alternative-box">
+                <span>HIPÓTESIS ALTERNATIVA (H₁)</span>
+                <p id="hypothesisAlternative">σ² ≠ σ₀²</p>
+            </div>
+
+            <div class="objective-footer">
+                <span class="status-dot"></span>
+                <span id="assumptionText">Se supone una población normal.</span>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">03 / RESULTADOS</span>
+                <h2>Resultados del análisis</h2>
+                <p>Valores calculados a partir de los datos introducidos.</p>
+            </div>
+            <span class="result-label">Análisis completado</span>
+        </div>
+
+        <div class="decision-card" id="decisionCard">
+            <div class="decision-icon" id="decisionIcon">✓</div>
+            <div>
+                <span class="eyebrow">DECISIÓN ESTADÍSTICA</span>
+                <h2 id="decisionTitle">Resultado</h2>
+                <p id="decisionDescription"></p>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span>Chi-cuadrado calculado</span>
+                <strong id="metricChi">—</strong>
+                <small>Estadístico de prueba</small>
+            </div>
+            <div class="metric-card">
+                <span>Grados de libertad</span>
+                <strong id="metricDf">—</strong>
+                <small>Parámetro de la distribución</small>
+            </div>
+            <div class="metric-card">
+                <span>Valor p</span>
+                <strong id="metricP">—</strong>
+                <small>Probabilidad de cola correspondiente</small>
+            </div>
+            <div class="metric-card">
+                <span>Nivel de significancia</span>
+                <strong id="metricAlpha">—</strong>
+                <small>Umbral de decisión</small>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">04 / DISTRIBUCIÓN</span>
+                    <h2>Curva Chi-cuadrado</h2>
+                    <p>Representación continua de la función de densidad.</p>
+                </div>
+                <span id="dfLabel" class="step-tag">gl = 1</span>
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-line curve-legend"></i> Densidad Chi-cuadrado</span>
+                <span><i class="legend-line statistic-legend"></i> Estadístico calculado</span>
+                <span><i class="legend-line critical-legend"></i> Valor crítico</span>
+                <span><i class="legend-area"></i> Región de rechazo</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="distributionChart"></canvas>
+            </div>
+
+            <p class="chart-caption" id="chartCaption">
+                La región sombreada representa los valores que conducen al rechazo de la hipótesis nula.
+            </p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">05 / PROPIEDADES</span>
+                    <h2>Características de la distribución</h2>
+                </div>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property">
+                    <span>Esperanza matemática</span>
+                    <strong id="propertyMean">—</strong>
+                    <small>E(X) = ν</small>
+                </div>
+                <div class="property">
+                    <span>Varianza teórica</span>
+                    <strong id="propertyVariance">—</strong>
+                    <small>Var(X) = 2ν</small>
+                </div>
+                <div class="property">
+                    <span>Desviación estándar</span>
+                    <strong id="propertyDeviation">—</strong>
+                    <small>√(2ν)</small>
+                </div>
+                <div class="property">
+                    <span>Moda</span>
+                    <strong id="propertyMode">—</strong>
+                    <small>max(ν − 2, 0)</small>
+                </div>
+                <div class="property">
+                    <span>Función generadora de momentos</span>
+                    <strong id="propertyMgf">—</strong>
+                    <small>Para t = 0.1</small>
+                </div>
+                <div class="property">
+                    <span>Densidad en el estadístico</span>
+                    <strong id="propertyPdf">—</strong>
+                    <small>f(χ² calculado)</small>
+                </div>
+            </div>
+        </div>
+
+        <div id="frequencyPanel" class="panel hidden">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">06 / TABLA ESTADÍSTICA</span>
+                    <h2 id="frequencyTitle">Frecuencias</h2>
+                    <p>Comparación de valores observados y esperados.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="frequencyTable"></table>
+            </div>
+        </div>
+
+        <div id="samplePanel" class="panel hidden">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">06 / MUESTRA</span>
+                    <h2>Estadísticos descriptivos</h2>
+                </div>
+            </div>
+            <div class="properties-grid">
+                <div class="property">
+                    <span>Número de observaciones</span>
+                    <strong id="sampleN">—</strong>
+                </div>
+                <div class="property">
+                    <span>Media muestral</span>
+                    <strong id="sampleMean">—</strong>
+                </div>
+                <div class="property">
+                    <span>Varianza muestral</span>
+                    <strong id="sampleVariance">—</strong>
+                </div>
+                <div class="property">
+                    <span>Desviación estándar</span>
+                    <strong id="sampleDeviation">—</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel interpretation-panel">
+            <span class="eyebrow">07 / INTERPRETACIÓN</span>
+            <h2>¿Qué significan los resultados?</h2>
+            <div id="interpretationText"></div>
+        </div>
+
+        <div class="panel formula-panel">
+            <span class="eyebrow">08 / PROCEDIMIENTO MATEMÁTICO</span>
+            <h2>Fórmulas aplicadas</h2>
+            <div id="formulaContent"></div>
+        </div>
+
+    </section>
+
+    <section class="section-heading theory-heading">
+        <div>
+            <span class="eyebrow">09 / FUNDAMENTO</span>
+            <h2>La distribución Chi-cuadrado</h2>
+            <p>Propiedades matemáticas que sustentan los procedimientos estadísticos.</p>
+        </div>
+    </section>
+
+    <section class="theory-grid">
+
+        <article class="theory-card">
+            <span class="theory-symbol">χ²</span>
+            <h3>Definición</h3>
+            <p>
+                Es una distribución continua que se obtiene sumando
+                los cuadrados de variables normales estándar independientes.
+            </p>
+            <div class="formula">X = Z₁² + Z₂² + ... + Zν²</div>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-symbol">f(x)</span>
+            <h3>Función de densidad</h3>
+            <p>Describe la forma de la distribución de probabilidad.</p>
+            <div class="formula">
+                f(x) = x^(ν/2−1)e^(−x/2) / [2^(ν/2)Γ(ν/2)]
+            </div>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-symbol">F(x)</span>
+            <h3>Distribución acumulada</h3>
+            <p>Calcula la probabilidad acumulada hasta un valor determinado.</p>
+            <div class="formula">F(x) = P(X ≤ x)</div>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-symbol">E(X)</span>
+            <h3>Esperanza matemática</h3>
+            <p>Representa el promedio teórico de la distribución.</p>
+            <div class="formula">E(X) = ν</div>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-symbol">Var</span>
+            <h3>Varianza</h3>
+            <p>Representa la dispersión teórica de los valores.</p>
+            <div class="formula">Var(X) = 2ν</div>
+        </article>
+
+        <article class="theory-card">
+            <span class="theory-symbol">M(t)</span>
+            <h3>Función generadora de momentos</h3>
+            <p>Permite obtener los momentos de la distribución mediante derivadas.</p>
+            <div class="formula">M(t) = (1 − 2t)^(−ν/2)</div>
+        </article>
+
+    </section>
+
+    <section class="panel example-panel">
+        <span class="eyebrow">10 / APLICACIONES</span>
+        <h2>¿Dónde se utiliza?</h2>
+        <div class="application-list">
+            <div>
+                <strong>Prueba de varianza</strong>
+                <p>Contrasta una varianza poblacional propuesta bajo el supuesto de normalidad.</p>
+            </div>
+            <div>
+                <strong>Prueba de independencia</strong>
+                <p>Determina si existe asociación entre dos variables categóricas.</p>
+            </div>
+            <div>
+                <strong>Bondad de ajuste</strong>
+                <p>Compara frecuencias observadas con frecuencias esperadas según un modelo teórico.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand">
+            <div class="brand-icon">χ²</div>
+            <div>
+                <h1>Estadística</h1>
+                <span>Procesamiento de datos y tecnología</span>
+            </div>
+        </div>
+        <p>Comisión 3 · Distribución continua Chi-cuadrado</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
